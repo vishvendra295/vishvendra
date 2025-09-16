@@ -1,0 +1,84 @@
+<html>
+<head>
+  <title>Booking</title>
+  <style>
+body {
+        background-image: url("a.webp");
+
+}
+  
+ 
+    .wrap {
+      margin: 35%;
+      margin-top: 0;
+      padding: 20px;
+	  background-color:skyblue;
+      border: solid black;
+    }
+
+    .u {
+      padding: 5px;
+    }
+
+    .veer {
+      border: none;
+      background-color: transparent;
+    }
+	button {
+      padding: 10px 20px;
+      margin: 10px;
+      border: none;
+      border-radius: 8px;
+      background-color:purple;
+      color: white;
+      font-size: 16px;
+    }
+
+    button:hover {
+      background-color:red;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="wrap">
+    <form>
+      <h2>Enter Your Details</h2>
+      <div class="veer">
+        <p>persons <input type="number" id="c" class="u"></p>
+        <p>Rooms   <input type="number" id="a" class="u"></p>
+		<p> No Day <input type="number" id="b" class="u"></p>
+
+      </div>
+
+      <input type="button" value="Calculate Total" onclick="calculate()">
+    </form>
+	
+    <p id="total">Total:</p>
+	<footer>
+ Note:only book by call here you only check price 
+ 
+</footer>
+<button onclick="document.location.href='index.html';"> GO to Homepage</button>
+
+  </div>
+
+  <script>
+    function calculate() {
+      const beds = parseFloat(document.getElementById("a").value);
+      const days = parseFloat(document.getElementById("b").value);
+
+      let total = 0;
+      if (beds > 1) {
+        total = 1500 * days;
+      } else {
+        total = 800 * days;
+      }
+
+      document.getElementById("total").innerHTML = `Total: ₹${total}`;
+    }
+  </script>
+</body>
+</html>
